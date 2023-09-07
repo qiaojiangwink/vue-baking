@@ -8,15 +8,47 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
-  },
-  {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    component: HomeView,
+    redirect:"/index",
+    children:[
+      {
+        path:"/reg",
+        component: () => import('../views/home/RegView.vue')
+      },
+      {
+        path:"/login",
+        component: () => import('../views/home/LoginView.vue')
+      },
+      {
+        path:"/index",
+        component: () => import('../views/home/IndexView.vue')
+      },
+      {
+        path:"/list",
+        component: () => import('../views/home/ListView.vue')
+      }
+      ,
+      {
+        path:"/detail",
+        component: () => import('../views/home/DetailView.vue')
+      }
+      ,
+      {
+        path:"/personal",
+        component: () => import('../views/home/PersonalView.vue'),
+        children:[
+          {
+            path:"index",
+            component: () => import('../views/home/personal/PersonalIndexView.vue'),
+          },
+          {
+            path:"management",
+            component: () => import('../views/home/personal/PersonalManagementView.vue'),
+          },
+
+        ]
+      }
+    ]
   }
 ]
 
