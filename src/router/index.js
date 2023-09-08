@@ -45,9 +45,29 @@ const routes = [
             path:"management",
             component: () => import('../views/home/personal/PersonalManagementView.vue'),
           },
+          {
+            path:"post",
+            component: () => import('../views/home/personal/PersonalPostView.vue'),
+          },
 
         ]
       }
+    ]
+  },
+  {
+    path: '/admin',
+    component: () => import('../views/AdminView.vue'),
+    redirect: '/admin/index',
+    children: [
+      {
+        path: "index", component: () => import('../views/admin/AdminIndexView.vue'),
+      },
+      {
+        path: "banner", component: () => import('../views/admin/AdminBannerView.vue'),
+      },
+      {
+        path: "content", component: () => import('../views/admin/AdminContentView.vue'),
+      },
     ]
   }
 ]

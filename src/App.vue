@@ -6,6 +6,6 @@
 
 <style>
 body{
-  background-color: pink;
+  background-color: #bbb9b9;
 }
 </style>
